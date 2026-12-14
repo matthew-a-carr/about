@@ -1,5 +1,6 @@
 import { FunctionComponent, ReactNode } from 'react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaGlobeAsia, FaLinkedin } from 'react-icons/fa';
+import { FAMILY_PAGE_URL } from '../../lib/trip';
 
 const icons = [
   {
@@ -11,6 +12,11 @@ const icons = [
     href: 'https://www.linkedin.com/in/matthew-carr-17012284',
     icon: <FaLinkedin className="w-4 h-4" />,
     label: 'LinkedIn',
+  },
+  {
+    href: FAMILY_PAGE_URL,
+    icon: <FaGlobeAsia className="w-4 h-4" />,
+    label: 'Family travel page',
   },
 ];
 
@@ -31,9 +37,9 @@ const FooterIcon: FunctionComponent<FooterIconProps> = ({
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className="group inline-flex items-center gap-3 rounded-full border border-[color:var(--border)] bg-[color:var(--bg-elevated)] px-5 py-2.5 text-[13px] font-medium tracking-tight text-[color:var(--fg)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--border-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]"
+    className="group inline-flex min-h-11 items-center gap-2.5 rounded-md border border-[color:var(--line)] bg-[color:var(--card)] px-4 text-sm font-medium text-[color:var(--fg)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--line-strong)]"
   >
-    <span aria-hidden="true" className="text-[color:var(--fg)]">
+    <span aria-hidden="true" className="text-[color:var(--accent)]">
       {icon}
     </span>
     <span>{label}</span>

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import Footer from './Footer';
 
 describe('Footer', () => {
-  it('renders GitHub and LinkedIn pills with correct external link attributes', () => {
+  it('renders GitHub, LinkedIn and family page links with correct external link attributes', () => {
     render(<Footer />);
 
     const github = screen.getByRole('link', { name: 'GitHub' });
@@ -15,7 +15,13 @@ describe('Footer', () => {
       'https://www.linkedin.com/in/matthew-carr-17012284',
     );
 
-    for (const link of [github, linkedin]) {
+    const family = screen.getByRole('link', { name: 'Family travel page' });
+    expect(family).toHaveAttribute(
+      'href',
+      'https://world-tour.matthewcarr.dev',
+    );
+
+    for (const link of [github, linkedin, family]) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }

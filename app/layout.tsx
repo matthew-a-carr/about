@@ -1,20 +1,20 @@
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
+import { Inter, Syne } from 'next/font/google';
 import './globals.css';
 
-const geist = localFont({
-  src: './fonts/GeistVF.woff',
-  variable: '--font-geist',
-  weight: '100 900',
+// Same pairing as the family trip page: Syne for display, Inter for text.
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-syne',
   display: 'swap',
 });
 
-const geistMono = localFont({
-  src: './fonts/GeistMonoVF.woff',
-  variable: '--font-geist-mono',
-  weight: '100 900',
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -24,7 +24,7 @@ const isVercelRuntime = process.env.VERCEL === '1';
 export const metadata: Metadata = {
   title: 'Matthew Carr — Staff Backend Engineer',
   description:
-    'Matthew Carr is a Staff Backend Engineer at Benifex, putting good engineering principles and design into agentic systems to build well-thought-out applications.',
+    'Matthew Carr is a Staff Backend Engineer who puts good engineering principles into agentic systems — currently travelling full-time for a year and taking life in the slow lane.',
   keywords: [
     'Matthew Carr',
     'Staff Backend Engineer',
@@ -37,11 +37,13 @@ export const metadata: Metadata = {
     'AWS',
     'GCP',
     'Benifex',
+    'Career break',
+    'Travel',
   ],
   openGraph: {
     title: 'Matthew Carr — Staff Backend Engineer',
     description:
-      'Engineering principles and design, put into agentic systems to build well-thought-out applications.',
+      'Engineering principles, agentic systems, and a year off travelling in the slow lane.',
     type: 'profile',
     images: ['https://avatars.githubusercontent.com/u/76042279?v=4'],
   },
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Matthew Carr — Staff Backend Engineer',
     description:
-      'Engineering principles and design, put into agentic systems to build well-thought-out applications.',
+      'Engineering principles, agentic systems, and a year off travelling in the slow lane.',
   },
 };
 
@@ -86,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${syne.variable} ${inter.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

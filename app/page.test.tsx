@@ -17,21 +17,24 @@ vi.mock('./components/effects/GsapEffects', () => ({
   default: () => null,
 }));
 
-vi.mock('./components/hero-canvas/HeroCanvas', () => ({
+vi.mock('./components/flight-path/FlightPath', () => ({
   __esModule: true,
   default: () => null,
 }));
 
 const expectedNavLinks: { label: string; href: string }[] = [
-  { label: 'Overview', href: '#main-content' },
+  { label: 'Hello', href: '#main-content' },
   { label: 'Building', href: '#building' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Current', href: '#current' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Toolbox', href: '#skills' },
+  { label: 'Now', href: '#current' },
+  { label: 'Say hi', href: '#contact' },
 ];
 
+const FAMILY_PAGE_URL = 'https://world-tour.matthewcarr.dev';
+
 const expectedProjectLinks = [
+  FAMILY_PAGE_URL,
   'https://github.com/matthew-a-carr/travel-planner',
   'https://github.com/matthew-a-carr/ai-plugins',
   'https://github.com/matthew-a-carr/about',
@@ -49,18 +52,48 @@ describe('Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('states the Staff Backend Engineer role in the hero and current section', () => {
+  it('states the role and the year off in the hero and now section', () => {
     render(<Page />);
 
     expect(
-      screen.getByText('Staff Backend Engineer — Benifex'),
+      screen.getByText('Staff Backend Engineer · out of office'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Out of office' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/travelling full-time with Tina/),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        level: 2,
+        level: 3,
         name: 'Staff Backend Engineer at Benifex',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('links to the family travel page from the hero and now section', () => {
+    render(<Page />);
+
+    for (const name of [/Follow our trip/, /Visit our family page/]) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('href', FAMILY_PAGE_URL);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('shows the trip progress in the hero', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));
+    try {
+      render(<Page />);
+      expect(screen.getByText('Day 13')).toBeInTheDocument();
+      expect(screen.getByText('Day 13 of 426')).toBeInTheDocument();
+      expect(screen.getByText('3% of the way round')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('renders the section headings used by the redesigned layout', () => {
@@ -124,10 +157,10 @@ describe('Page', () => {
     }
   });
 
-  it('renders the four profile snapshot rows', () => {
+  it('renders the four day-job rows', () => {
     render(<Page />);
 
-    for (const label of ['Role', 'Stack', 'Now', 'Focus']) {
+    for (const label of ['Role', 'Stack', 'Focus', 'Status']) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
   });

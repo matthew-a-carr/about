@@ -207,16 +207,35 @@ test('page title and meta description match the brand', async ({ page }) => {
     .locator('meta[name="description"]')
     .getAttribute('content');
   expect(description).toBe(
-    'Matthew Carr is a Staff Backend Engineer at Benifex, putting good engineering principles and design into agentic systems to build well-thought-out applications.',
+    'Matthew Carr is a Staff Backend Engineer who puts good engineering principles into agentic systems — currently travelling full-time for a year and taking life in the slow lane.',
   );
 });
 
-test('footer exposes GitHub and LinkedIn links', async ({ page }) => {
+test('footer exposes GitHub, LinkedIn and family page links', async ({
+  page,
+}) => {
   await gotoHome(page);
 
   const footer = page.locator('footer').last();
   await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
+  await expect(
+    footer.getByRole('link', { name: 'Family travel page' }),
+  ).toBeVisible();
+});
+
+test('hero links to the family travel page in a new tab', async ({ page }) => {
+  await gotoHome(page);
+
+  const familyLink = page
+    .locator('#main-content')
+    .getByRole('link', { name: /Follow our trip/ });
+  await expect(familyLink).toBeVisible();
+  await expect(familyLink).toHaveAttribute(
+    'href',
+    'https://world-tour.matthewcarr.dev',
+  );
+  await expect(familyLink).toHaveAttribute('target', '_blank');
 });
 
 test('sticky header is opaque enough to obscure content under it', async ({
