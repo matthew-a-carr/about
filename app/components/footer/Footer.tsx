@@ -1,6 +1,5 @@
 import { FunctionComponent, ReactNode } from 'react';
-import { FaGithub, FaGlobeAsia, FaLinkedin } from 'react-icons/fa';
-import { FAMILY_PAGE_URL } from '../../lib/trip';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const icons = [
   {
@@ -12,11 +11,6 @@ const icons = [
     href: 'https://www.linkedin.com/in/matthew-carr-17012284',
     icon: <FaLinkedin className="w-4 h-4" />,
     label: 'LinkedIn',
-  },
-  {
-    href: FAMILY_PAGE_URL,
-    icon: <FaGlobeAsia className="w-4 h-4" />,
-    label: 'Family travel page',
   },
 ];
 

@@ -15,9 +15,8 @@
   }
 }
 
-/* Colours borrowed from the family trip page (world-tour.matthewcarr.dev):
-   cream ground, deep green ink, sky hero, lemon, peach and spa-blue accents.
-   Light and dark like the family page. */
+/* Cream ground, deep green ink, sky hero, lemon, peach and spa-blue accents.
+   Light and dark. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f7f4ea, #182019);
@@ -98,7 +97,7 @@ body {
   border-bottom-color: var(--accent);
 }
 
-/* Reading progress, scrubbed by GSAP: the family page's striped trip bar. */
+/* Reading progress, scrubbed by GSAP: striped like the trip bar. */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -191,7 +190,7 @@ section[id] {
   color: var(--soft);
 }
 
-/* Trip progress bar, same stripes as the family page. */
+/* Trip progress bar. */
 .trip-bar {
   height: 8px;
   background: color-mix(in srgb, var(--fg) 12%, transparent);
@@ -337,7 +336,7 @@ section[id] {
   color: var(--soft);
 }
 
-/* Square swatch bullet, as on the family page lists. */
+/* Square swatch bullet. */
 .eyebrow::before {
   content: "";
   width: 0.6rem;

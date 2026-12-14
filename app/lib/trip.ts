@@ -1,11 +1,8 @@
 /**
  * The year off: London, 2 Dec 2026 → Australia, end of Jan 2028.
- * Same dates the family page uses, so the day count matches it.
  */
 export const TRIP_START = '2026-12-02';
 export const TRIP_END = '2028-01-31';
-
-export const FAMILY_PAGE_URL = 'https://world-tour.matthewcarr.dev';
 
 const DAY_MS = 86_400_000;
 

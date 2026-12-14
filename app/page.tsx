@@ -5,7 +5,7 @@ import GsapEffects from './components/effects/GsapEffects';
 import FlightPath from './components/flight-path/FlightPath';
 import Footer from './components/footer/Footer';
 import TechnicalSkills from './components/technical-skills/TechnicalSkills';
-import { FAMILY_PAGE_URL, type TripProgress, tripProgress } from './lib/trip';
+import { type TripProgress, tripProgress } from './lib/trip';
 
 // The day counter moves on by itself: re-render at most once an hour.
 export const revalidate = 3600;
@@ -24,14 +24,6 @@ const dayJob = [
 ];
 
 const projects = [
-  {
-    name: 'Matt and Tina’s Race Across the World',
-    href: FAMILY_PAGE_URL,
-    description:
-      'Our family travel page. Photos go into a shared album and the page does the rest: route map, photos and a daily diary, in English and Vietnamese.',
-    tags: ['Cloudflare', 'Python', 'Claude'],
-    colour: 'var(--spa)',
-  },
   {
     name: 'Travel Planner',
     href: 'https://github.com/matthew-a-carr/travel-planner',
@@ -166,18 +158,10 @@ export default function Home() {
             </p>
             <div data-hero className="mt-9 flex flex-wrap gap-3">
               <a
-                href={FAMILY_PAGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                Follow our trip <span aria-hidden="true">↗</span>
-              </a>
-              <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
+                className="btn-primary"
               >
                 GitHub
               </a>
@@ -234,11 +218,10 @@ export default function Home() {
               What I&apos;m building
             </h2>
             <p className="mt-4 text-[color:var(--soft)]">
-              Side projects, built in the open. Some of them are about the trip,
-              naturally.
+              Side projects, built in the open. One of them planned this trip.
             </p>
           </div>
-          <div className="mt-14 grid gap-7 md:grid-cols-2">
+          <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <a
                 key={project.name}
@@ -373,19 +356,6 @@ export default function Home() {
                 time off to experience life in the slow lane. Fewer stand-ups,
                 more sunsets, and a surprising number of buses.
               </p>
-              <p className="mt-4 max-w-xl text-[color:var(--soft)]">
-                Our family page has the map, the photos and where we&apos;re
-                heading next. It updates itself every evening, so it&apos;s the
-                best way to see where we are.
-              </p>
-              <a
-                href={FAMILY_PAGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-8"
-              >
-                Visit our family page <span aria-hidden="true">↗</span>
-              </a>
             </div>
 
             <div

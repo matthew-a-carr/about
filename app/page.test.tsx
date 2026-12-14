@@ -31,10 +31,7 @@ const expectedNavLinks: { label: string; href: string }[] = [
   { label: 'Say hi', href: '#contact' },
 ];
 
-const FAMILY_PAGE_URL = 'https://world-tour.matthewcarr.dev';
-
 const expectedProjectLinks = [
-  FAMILY_PAGE_URL,
   'https://github.com/matthew-a-carr/travel-planner',
   'https://github.com/matthew-a-carr/ai-plugins',
   'https://github.com/matthew-a-carr/about',
@@ -72,15 +69,11 @@ describe('Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('links to the family travel page from the hero and now section', () => {
-    render(<Page />);
+  it('does not link to the family travel page (it is not to be advertised)', () => {
+    const { container } = render(<Page />);
 
-    for (const name of [/Follow our trip/, /Visit our family page/]) {
-      const link = screen.getByRole('link', { name });
-      expect(link).toHaveAttribute('href', FAMILY_PAGE_URL);
-      expect(link).toHaveAttribute('target', '_blank');
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    }
+    expect(container.querySelector('a[href*="world-tour"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/family (travel )?page/i);
   });
 
   it('shows the trip progress in the hero', () => {

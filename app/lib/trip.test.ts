@@ -10,7 +10,7 @@ describe('tripProgress', () => {
     });
   });
 
-  it('matches the family page day count mid-trip', () => {
+  it('counts days mid-trip', () => {
     expect(tripProgress(new Date('2026-12-14T12:00:00Z'))).toMatchObject({
       stage: 'during',
       day: 13,

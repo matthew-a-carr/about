@@ -211,31 +211,18 @@ test('page title and meta description match the brand', async ({ page }) => {
   );
 });
 
-test('footer exposes GitHub, LinkedIn and family page links', async ({
-  page,
-}) => {
+test('footer exposes GitHub and LinkedIn links', async ({ page }) => {
   await gotoHome(page);
 
   const footer = page.locator('footer').last();
   await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
-  await expect(
-    footer.getByRole('link', { name: 'Family travel page' }),
-  ).toBeVisible();
 });
 
-test('hero links to the family travel page in a new tab', async ({ page }) => {
+test('nothing links to the family travel page', async ({ page }) => {
   await gotoHome(page);
 
-  const familyLink = page
-    .locator('#main-content')
-    .getByRole('link', { name: /Follow our trip/ });
-  await expect(familyLink).toBeVisible();
-  await expect(familyLink).toHaveAttribute(
-    'href',
-    'https://world-tour.matthewcarr.dev',
-  );
-  await expect(familyLink).toHaveAttribute('target', '_blank');
+  await expect(page.locator('a[href*="world-tour"]')).toHaveCount(0);
 });
 
 test('sticky header is opaque enough to obscure content under it', async ({
