@@ -15,9 +15,9 @@
   }
 }
 
-/* Palette borrowed from the family trip page (world-tour.matthewcarr.dev,
-   "Positano"): paper ground, deep green ink, sky hero, lemon awning, peach and
-   spa-blue accents. Light and dark like the family page. */
+/* Colours borrowed from the family trip page (world-tour.matthewcarr.dev):
+   cream ground, deep green ink, sky hero, lemon, peach and spa-blue accents.
+   Light and dark like the family page. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f7f4ea, #182019);
@@ -35,15 +35,7 @@
   --peach: #f0a582;
   --spa: #b3e2e7;
   --coral: #e9764f;
-  --pistachio: light-dark(#cfe0a3, #4a5a2e);
-  --awning-a: light-dark(#f5c518, #c9a116);
-  --awning-b: light-dark(#fffdf4, #ece6cf);
-  --tape-lemon: rgba(245, 197, 24, 0.7);
-  --tape-spa: rgba(179, 226, 231, 0.85);
-  --tape-peach: rgba(240, 165, 130, 0.78);
-  --photo-paper: #fdfbf4;
-  --photo-ink: #2b2a26;
-  --photo-label: #8a8579;
+  --ink-on-light: #1d2a21;
   --shadow-soft: rgba(30, 25, 10, 0.22);
   --header-h: 3.75rem;
   --font-display: var(--font-syne), "Arial Narrow", system-ui, sans-serif;
@@ -58,19 +50,17 @@ body {
   color: var(--fg);
 }
 
-/* Paper: faint fibre grain over the ground, as on the family page. */
 body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
   background: var(--lemon);
-  color: var(--photo-ink);
+  color: var(--ink-on-light);
 }
 
 :focus-visible {
@@ -130,73 +120,9 @@ section[id] {
   scroll-margin-top: 72px;
 }
 
-/* Scalloped shop awning along the top of the hero (lemon + cream). */
-.awning {
-  display: block;
-  height: 28px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--awning-a) 0 28px,
-    var(--awning-b) 28px 56px
-  );
-  -webkit-mask:
-    radial-gradient(14px at 14px 14px, #000 98%, #0000) 0 0 / 28px 100% repeat-x,
-    linear-gradient(#000 0 0) top / 100% 14px no-repeat;
-  mask:
-    radial-gradient(14px at 14px 14px, #000 98%, #0000) 0 0 / 28px 100% repeat-x,
-    linear-gradient(#000 0 0) top / 100% 14px no-repeat;
-  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.12));
-  position: relative;
-  z-index: 2;
-  margin-bottom: -14px;
-}
-
 .hero {
   background: var(--sky);
   color: var(--fg);
-}
-
-/* Die-cut emoji sticker: white outline, slight tilt. */
-.sticker {
-  display: inline-block;
-  font-style: normal;
-  line-height: 1;
-  transform: rotate(var(--r, -8deg));
-  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
-    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
-    drop-shadow(0 2px 2px rgb(0 0 0 / 0.22));
-  transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
-}
-
-.sticker:hover,
-*:hover > .sticker {
-  transform: rotate(calc(var(--r, -8deg) * -1)) scale(1.12);
-}
-
-/* Washi tape strip, positioned by the parent. */
-.tape {
-  position: absolute;
-  width: 92px;
-  height: 26px;
-  background: var(--tape, var(--tape-lemon));
-  -webkit-mask: linear-gradient(
-    90deg,
-    #0000 0 2px,
-    #000 2px calc(100% - 2px),
-    #0000 0
-  );
-  mask: linear-gradient(90deg, #0000 0 2px, #000 2px calc(100% - 2px), #0000 0);
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Tape across the top edge, centred. */
-.tape-top {
-  top: -13px;
-  left: 50%;
-  margin-left: -46px;
-  rotate: var(--tape-r, -4deg);
 }
 
 /* Boarding pass in the hero. */
@@ -298,6 +224,32 @@ section[id] {
   }
 }
 
+/* Linked cards lift slightly on hover. */
+.card-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 40px -22px var(--shadow-soft);
+}
+
+.skill-tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.skill-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--c);
+}
+
+.skill-icon {
+  background: color-mix(in srgb, var(--c) 22%, var(--card));
+  color: var(--fg);
+}
+
 .card {
   position: relative;
   background: var(--card);
@@ -309,34 +261,7 @@ section[id] {
     box-shadow 0.4s ease;
 }
 
-/* Postcards sit slightly askew and straighten up when you look at them. */
-.postcard {
-  transform: rotate(var(--r, 0deg));
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.04);
-}
-
-.postcard:hover {
-  transform: rotate(0deg) translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: 0 18px 40px -22px var(--shadow-soft);
-}
-
-/* Round postmark in the postcard's corner. */
-.postmark {
-  display: grid;
-  place-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 1.5px dashed var(--c, var(--accent));
-  background: color-mix(in srgb, var(--c, var(--accent)) 14%, var(--card));
-  font-size: 24px;
-  line-height: 1;
-  transform: rotate(var(--r, 8deg));
-  flex: none;
-}
-
-/* Thick colour rule on top of a tile (the family page's swatch strips). */
+/* Thick colour rule on top of a card. */
 .swatch-top {
   border-top: 6px solid var(--c, var(--accent));
 }
@@ -349,94 +274,6 @@ section[id] {
   color: var(--fg);
   font-size: 0.75rem;
   font-weight: 500;
-}
-
-/* Polaroid with a light film look. */
-.polaroid {
-  position: relative;
-  display: block;
-  background: var(--photo-paper);
-  padding: 12px 12px 0;
-  color: var(--photo-ink);
-  box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.08),
-    0 12px 26px var(--shadow-soft);
-  transform: rotate(var(--r, -2.5deg));
-  transition: transform 0.3s ease;
-}
-
-.polaroid:hover {
-  transform: rotate(-0.5deg) scale(1.02);
-}
-
-.polaroid .photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1;
-  background: #2a2622;
-}
-
-.polaroid .photo img {
-  filter: sepia(0.28) saturate(0.88) contrast(1.08) brightness(1.04)
-    hue-rotate(-8deg);
-}
-
-.polaroid .photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 55% at 100% 0%, rgb(255 140 60 / 0.28), transparent 70%),
-    radial-gradient(120% 120% at 50% 45%, transparent 55%, rgb(40 22 5 / 0.38));
-}
-
-.polaroid .date-stamp {
-  position: absolute;
-  right: 9%;
-  bottom: 7%;
-  z-index: 1;
-  font:
-    700 15px / 1 "Courier New",
-    ui-monospace,
-    monospace;
-  letter-spacing: 0.12em;
-  color: #ff8a2a;
-  text-shadow:
-    0 0 1px rgb(40 12 0 / 0.55),
-    0 0 3px rgb(255 100 20 / 0.9),
-    0 0 8px rgb(255 80 0 / 0.5);
-}
-
-.polaroid .caption {
-  display: block;
-  padding: 12px 2px 16px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-/* Passport stamps for the toolbox. */
-.stamp {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid var(--c);
-  box-shadow:
-    inset 0 0 0 4px var(--card),
-    inset 0 0 0 5px color-mix(in srgb, var(--c) 70%, transparent);
-  background: color-mix(in srgb, var(--c) 14%, var(--card));
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.35rem;
-  text-align: center;
-  padding: 10px;
-  transform: rotate(var(--r));
-  transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
-}
-
-.stamp:hover {
-  transform: rotate(0deg) scale(1.08);
 }
 
 .btn-primary,

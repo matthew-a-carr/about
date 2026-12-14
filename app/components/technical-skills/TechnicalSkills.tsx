@@ -93,33 +93,30 @@ const skills: { name: string; icon: ReactNode }[] = [
   },
 ];
 
-// Passport-stamp ink colours and tilts, cycled so neighbours never match.
-const inks = [
+// Icon tile colours, cycled from the shared palette.
+const colours = [
   'var(--accent)',
   'var(--coral)',
   'var(--spa)',
   'var(--peach)',
   'var(--lemon)',
 ];
-const tilts = ['-8deg', '5deg', '-3deg', '9deg', '-11deg', '2deg', '7deg'];
 
 const TechnicalSkills: FunctionComponent = () => (
   <>
     {skills.map((skill, index) => (
       <div
         key={skill.name}
-        className="stamp"
-        style={
-          {
-            '--c': inks[index % inks.length],
-            '--r': tilts[index % tilts.length],
-          } as CSSProperties
-        }
+        className="skill-tile group flex items-center gap-3 p-3.5"
+        style={{ '--c': colours[index % colours.length] } as CSSProperties}
       >
-        <span aria-hidden="true" className="text-[color:var(--fg)]">
+        <div
+          aria-hidden="true"
+          className="skill-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-md"
+        >
           {skill.icon}
-        </span>
-        <span className="text-[13px] leading-tight font-semibold text-[color:var(--fg)]">
+        </div>
+        <span className="text-sm font-semibold text-[color:var(--fg)]">
           {skill.name}
         </span>
       </div>

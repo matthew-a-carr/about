@@ -25,7 +25,6 @@ export default function BoardingPass({ progress }: { progress: TripProgress }) {
       className="boarding-pass mx-auto w-full max-w-[380px] lg:mr-0"
       aria-label="Boarding pass: London to the slow lane"
     >
-      <span aria-hidden="true" className="tape tape-top" />
       <div className="flex items-center justify-between rounded-t-lg bg-[color:var(--accent)] px-5 py-3 text-[color:var(--accent-ink)]">
         <span className="text-xs font-semibold uppercase tracking-[0.18em]">
           Boarding pass

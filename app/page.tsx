@@ -13,7 +13,7 @@ export const revalidate = 3600;
 const GITHUB_URL = 'https://github.com/matthew-a-carr';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/matthew-carr-17012284';
 
-/** CSS custom properties for colour (--c) and tilt (--r). */
+/** CSS custom properties, e.g. the accent colour (--c). */
 const vars = (values: Record<string, string>) => values as CSSProperties;
 
 const dayJob = [
@@ -28,11 +28,9 @@ const projects = [
     name: 'Matt and Tina’s Race Across the World',
     href: FAMILY_PAGE_URL,
     description:
-      'Our family travel page. Photos go into a shared album and the page does the rest: route map, passport stamps and a postcard for every day, in English and Vietnamese.',
+      'Our family travel page. Photos go into a shared album and the page does the rest: route map, photos and a daily diary, in English and Vietnamese.',
     tags: ['Cloudflare', 'Python', 'Claude'],
-    postmark: '🗺️',
     colour: 'var(--spa)',
-    tilt: '-0.8deg',
   },
   {
     name: 'Travel Planner',
@@ -40,9 +38,7 @@ const projects = [
     description:
       'Collaborative budget planning for multi-destination, round-the-world trips. Built to plan this one. Next.js with a DDD-inspired layered architecture, built AI-assisted.',
     tags: ['Next.js 16', 'TypeScript', 'Drizzle', 'Expo'],
-    postmark: '🧳',
     colour: 'var(--coral)',
-    tilt: '0.6deg',
   },
   {
     name: 'AI Plugins',
@@ -50,9 +46,7 @@ const projects = [
     description:
       'Engineering principles and reusable agent skills (TDD loops, architecture reviews, design grilling, dependency triage) packaged as plugins for Claude Code, Codex, Cursor and more.',
     tags: ['Go', 'Agent Skills', 'Clean Architecture'],
-    postmark: '🧩',
     colour: 'var(--lemon)',
-    tilt: '0.5deg',
   },
   {
     name: 'This Site',
@@ -60,9 +54,7 @@ const projects = [
     description:
       'Built in the open: Next.js 16 and GSAP, server-rendered, tested with Vitest, Playwright and axe. Now dressed for the beach.',
     tags: ['Next.js', 'GSAP', 'Playwright'],
-    postmark: '🏖️',
     colour: 'var(--accent)',
-    tilt: '-0.6deg',
   },
 ];
 
@@ -150,27 +142,19 @@ export default function Home() {
 
       {/* Hero */}
       <section id="main-content" className="hero relative overflow-hidden">
-        <span aria-hidden="true" className="awning" />
         <FlightPath />
         <div className="container relative z-10 mx-auto grid items-center gap-14 px-5 pt-16 pb-10 sm:px-8 sm:pt-20 lg:grid-cols-[1.3fr_0.9fr]">
           <div>
             <p className="eyebrow" data-hero>
               Staff Backend Engineer · out of office
             </p>
-            <div className="mt-5 flex items-center gap-4">
+            <div className="mt-5">
               <h1
                 data-split
                 className="font-display text-5xl leading-[1.02] text-[color:var(--accent)] sm:text-7xl"
               >
                 Matthew Carr
               </h1>
-              <span
-                aria-hidden="true"
-                className="sticker text-4xl sm:text-6xl"
-                style={vars({ '--r': '-10deg' })}
-              >
-                🐢
-              </span>
             </div>
             <p
               data-hero
@@ -248,16 +232,9 @@ export default function Home() {
             </p>
             <h2 className="mt-4 font-display text-4xl sm:text-5xl">
               What I&apos;m building
-              <span
-                aria-hidden="true"
-                className="sticker ml-3 text-[0.8em]"
-                style={vars({ '--r': '10deg' })}
-              >
-                🛠️
-              </span>
             </h2>
             <p className="mt-4 text-[color:var(--soft)]">
-              Postcards from the side projects. Some of them are about the trip,
+              Side projects, built in the open. Some of them are about the trip,
               naturally.
             </p>
           </div>
@@ -270,17 +247,12 @@ export default function Home() {
                 rel="noopener noreferrer"
                 data-animate
                 data-delay={`${(index % 2) * 0.1}`}
-                className="card postcard group flex flex-col p-7 sm:p-8"
-                style={vars({ '--r': project.tilt, '--c': project.colour })}
+                className="card card-link swatch-top group flex flex-col p-7 sm:p-8"
+                style={vars({ '--c': project.colour })}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-2xl leading-tight">
-                    {project.name}
-                  </h3>
-                  <span aria-hidden="true" className="postmark">
-                    {project.postmark}
-                  </span>
-                </div>
+                <h3 className="font-display text-2xl leading-tight">
+                  {project.name}
+                </h3>
                 <p className="mt-3 flex-1 text-[15px] text-[color:var(--soft)]">
                   {project.description}
                 </p>
@@ -325,35 +297,19 @@ export default function Home() {
             code.
           </h2>
           <div className="mt-20 grid items-start gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-            <figure
+            <div
               data-animate
-              className="polaroid mx-auto w-full max-w-[340px] lg:mx-0"
+              className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[color:var(--line)] lg:mx-0"
             >
-              <span
-                aria-hidden="true"
-                className="tape tape-top"
-                style={vars({
-                  '--tape': 'var(--tape-spa)',
-                  '--tape-r': '3deg',
-                })}
+              <Image
+                src="https://avatars.githubusercontent.com/u/76042279?v=4"
+                alt="Matthew Carr"
+                width={460}
+                height={460}
+                data-parallax
+                className="h-auto w-full scale-110"
               />
-              <span className="photo block">
-                <Image
-                  src="https://avatars.githubusercontent.com/u/76042279?v=4"
-                  alt="Matthew Carr"
-                  width={460}
-                  height={460}
-                  data-parallax
-                  className="h-auto w-full scale-110"
-                />
-                <span aria-hidden="true" className="date-stamp">
-                  &apos;26 12 02
-                </span>
-              </span>
-              <figcaption className="caption">
-                Me, before the tan lines.
-              </figcaption>
-            </figure>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {workPrinciples.map((principle, index) => (
                 <article
@@ -388,22 +344,15 @@ export default function Home() {
             </p>
             <h2 className="mt-4 font-display text-4xl sm:text-5xl">
               Technical skills
-              <span
-                aria-hidden="true"
-                className="sticker ml-3 text-[0.8em]"
-                style={vars({ '--r': '-12deg' })}
-              >
-                🧰
-              </span>
             </h2>
             <p className="mt-4 text-[color:var(--soft)]">
-              Passport stamps from a decade of shipping.
+              Tools I&apos;ve shipped with over the years.
             </p>
           </div>
           <div
             data-animate
             data-delay="0.1"
-            className="mx-auto mt-14 grid max-w-5xl grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 md:grid-cols-6"
+            className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
           >
             <TechnicalSkills />
           </div>
@@ -418,13 +367,6 @@ export default function Home() {
               <p className="eyebrow">04 · Now</p>
               <h2 className="mt-4 font-display text-4xl text-[color:var(--accent)] sm:text-6xl">
                 Out of office
-                <span
-                  aria-hidden="true"
-                  className="sticker ml-3 text-[0.75em]"
-                  style={vars({ '--r': '8deg' })}
-                >
-                  🌴
-                </span>
               </h2>
               <p className="mt-6 max-w-xl text-lg">
                 For about a year I&apos;m travelling full-time with Tina, taking
@@ -432,9 +374,9 @@ export default function Home() {
                 more sunsets, and a surprising number of buses.
               </p>
               <p className="mt-4 max-w-xl text-[color:var(--soft)]">
-                Our family page has the map, the photos and the passport stamps.
-                It updates itself every evening, so it&apos;s the best way to
-                see where we are.
+                Our family page has the map, the photos and where we&apos;re
+                heading next. It updates itself every evening, so it&apos;s the
+                best way to see where we are.
               </p>
               <a
                 href={FAMILY_PAGE_URL}
@@ -449,14 +391,9 @@ export default function Home() {
             <div
               data-animate
               data-delay="0.1"
-              className="card postcard p-7"
-              style={vars({ '--r': '1.2deg' })}
+              className="card swatch-top p-7"
+              style={vars({ '--c': 'var(--peach)' })}
             >
-              <span
-                aria-hidden="true"
-                className="tape tape-top"
-                style={vars({ '--tape': 'var(--tape-peach)' })}
-              />
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="pass-label">Day job, on pause</p>
