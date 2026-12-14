@@ -59,11 +59,11 @@ still need the bundled browsers — leave those to CI.
 
 ### What to run based on what you changed
 
-| You changed…            | Run                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| You changed…            | Run                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
 | Anything in `app/`      | `pnpm check && pnpm exec tsc --noEmit && pnpm test`                                                 |
-| A component / page / UI | the above, plus the integration suite + a desktop/mobile screenshot pass                             |
-| Layout or sections      | integration suite (keeps the section contract in `integration/_utils.ts` + `page.test.tsx` in sync)  |
+| A component / page / UI | the above, plus the integration suite + a desktop/mobile screenshot pass                            |
+| Layout or sections      | integration suite (keeps the section contract in `integration/_utils.ts` + `page.test.tsx` in sync) |
 
 ---
 
@@ -128,15 +128,15 @@ The autonomous lifecycle labels below follow travel-planner's `ai:*`
 vocabulary. The routines are not yet active in `about` — these are the labels
 to create/apply when they are.
 
-| Lifecycle role        | Label              | Fires / means                                |
-| --------------------- | ------------------ | -------------------------------------------- |
-| plan a SPEC           | `ai:plan`          | `draft-spec` — issue → SPEC PR               |
-| plan an EPIC          | `ai:plan-epic`     | `draft-epic` — issue → EPIC PR               |
-| revise from feedback  | `ai:revise-now`    | `revise-spec` — rewrite spec/epic PR         |
-| implement             | `ai:implement`     | `implement-spec` — merged spec PR → impl PR  |
-| ready for review      | `ai:done`          | implementation PR awaiting human review      |
-| blocked               | `ai:blocked`       | a routine hit a wall; needs a human          |
-| already planned       | `ai:planned`       | issue already drafted; routine won't redo it |
+| Lifecycle role       | Label           | Fires / means                                |
+| -------------------- | --------------- | -------------------------------------------- |
+| plan a SPEC          | `ai:plan`       | `draft-spec` — issue → SPEC PR               |
+| plan an EPIC         | `ai:plan-epic`  | `draft-epic` — issue → EPIC PR               |
+| revise from feedback | `ai:revise-now` | `revise-spec` — rewrite spec/epic PR         |
+| implement            | `ai:implement`  | `implement-spec` — merged spec PR → impl PR  |
+| ready for review     | `ai:done`       | implementation PR awaiting human review      |
+| blocked              | `ai:blocked`    | a routine hit a wall; needs a human          |
+| already planned      | `ai:planned`    | issue already drafted; routine won't redo it |
 
 ---
 
@@ -181,9 +181,9 @@ plugins provide enhanced workflows when available but are never required.
 
 ## Doc review — keeping docs true
 
-| You changed…                          | Check these docs                                                           |
-| ------------------------------------- | -------------------------------------------------------------------------- |
+| You changed…                          | Check these docs                                                                   |
+| ------------------------------------- | ---------------------------------------------------------------------------------- |
 | Layout or sections                    | Section contract triple (`integration/_utils.ts`, `page.test.tsx`, `page.spec.ts`) |
-| A new animated `data-*` attribute     | axe override in `integration/accessibility.spec.ts`                        |
-| Verification commands or CI           | This `AGENTS.md` verification section                                      |
-| An ADR (add / rename / status change) | `docs/decisions/README.md` index (when it exists)                          |
+| A new animated `data-*` attribute     | axe override in `integration/accessibility.spec.ts`                                |
+| Verification commands or CI           | This `AGENTS.md` verification section                                              |
+| An ADR (add / rename / status change) | `docs/decisions/README.md` index (when it exists)                                  |

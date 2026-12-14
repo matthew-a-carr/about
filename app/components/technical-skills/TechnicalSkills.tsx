@@ -1,4 +1,4 @@
-import { FunctionComponent, ReactNode } from 'react';
+import type { CSSProperties, FunctionComponent, ReactNode } from 'react';
 import { FaAws, FaJava, FaMicrosoft } from 'react-icons/fa';
 import { RiNextjsFill } from 'react-icons/ri';
 import {
@@ -93,20 +93,30 @@ const skills: { name: string; icon: ReactNode }[] = [
   },
 ];
 
+// Icon tile colours, cycled from the shared palette.
+const colours = [
+  'var(--accent)',
+  'var(--coral)',
+  'var(--spa)',
+  'var(--peach)',
+  'var(--lemon)',
+];
+
 const TechnicalSkills: FunctionComponent = () => (
   <>
-    {skills.map((skill) => (
+    {skills.map((skill, index) => (
       <div
         key={skill.name}
-        className="group flex items-center gap-3 rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-elevated)] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--border-strong)]"
+        className="skill-tile group flex items-center gap-3 p-3.5"
+        style={{ '--c': colours[index % colours.length] } as CSSProperties}
       >
         <div
           aria-hidden="true"
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[color:var(--bg)] text-[color:var(--fg)] transition-colors group-hover:bg-[color:var(--accent)] group-hover:text-[color:var(--on-accent)]"
+          className="skill-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-md"
         >
           {skill.icon}
         </div>
-        <span className="text-[14px] font-medium tracking-tight text-[color:var(--fg)]">
+        <span className="text-sm font-semibold text-[color:var(--fg)]">
           {skill.name}
         </span>
       </div>

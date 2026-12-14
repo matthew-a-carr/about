@@ -11,33 +11,37 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--border, currentColor);
+    border-color: var(--line, currentColor);
   }
 }
 
+/* Colours borrowed from the family trip page (world-tour.matthewcarr.dev):
+   cream ground, deep green ink, sky hero, lemon, peach and spa-blue accents.
+   Light and dark like the family page. */
 :root {
-  --bg: #07070c;
-  --bg-elevated: #0f0f18;
-  --fg: #f5f4fa;
-  --muted: #8d8a9b;
-  --soft: #c9c4d6;
-  --surface: #0f0f18;
-  --surface-alt: #0b0b12;
-  --border: rgba(245, 244, 250, 0.09);
-  --border-strong: rgba(245, 244, 250, 0.22);
-  --accent: #b1a1ff;
-  --accent-warm: #ffb074;
-  --accent-dim: rgba(177, 161, 255, 0.13);
-  --on-accent: #07070c;
-  --font-display:
-    var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
-    Arial, sans-serif;
+  color-scheme: light dark;
+  --bg: light-dark(#f7f4ea, #182019);
+  --card: light-dark(#fffefa, #202a22);
+  --fg: light-dark(#1d2a21, #f1eee2);
+  --soft: light-dark(#4f5c52, #bcc4bb);
+  --line: light-dark(#e5dfcb, #334036);
+  --line-strong: light-dark(#cfc6a8, #4a594e);
+  --tint: light-dark(#f1ead2, #26322a);
+  --accent: light-dark(#2e6b39, #8cc79a);
+  --accent-ink: light-dark(#fffefa, #142017);
+  --sky: light-dark(#cdeef1, #1a2b2d);
+  --sky-line: light-dark(rgba(29, 42, 33, 0.16), rgba(255, 255, 255, 0.16));
+  --lemon: #f5c518;
+  --peach: #f0a582;
+  --spa: #b3e2e7;
+  --coral: #e9764f;
+  --ink-on-light: #1d2a21;
+  --shadow-soft: rgba(30, 25, 10, 0.22);
+  --header-h: 3.75rem;
+  --font-display: var(--font-syne), "Arial Narrow", system-ui, sans-serif;
   --font-body:
-    var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
-    Arial, sans-serif;
-  --font-mono:
-    var(--font-geist-mono), "SF Mono", ui-monospace, Menlo, Monaco, Consolas,
-    monospace;
+    var(--font-inter), system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
+    sans-serif;
 }
 
 html,
@@ -48,82 +52,67 @@ body {
 
 body {
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.011em;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--lemon);
+  color: var(--ink-on-light);
 }
 
-/* Film-grain overlay keeps large dark surfaces from banding. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Solid header — content must never bleed through the sticky surface. */
 .header-solid {
-  background: #07070c;
+  background: var(--bg);
 }
 
-/* Reading progress, scrubbed by GSAP. Sits on the header's top edge. */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--header-h);
+  padding: 0 0.7rem;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--fg);
+}
+
+/* Section currently in view, set by GSAP via aria-current. */
+.nav-link[aria-current="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+
+/* Reading progress, scrubbed by GSAP: the family page's striped trip bar. */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 12px,
+    var(--peach) 12px 24px
+  );
   transform: scaleX(0);
   transform-origin: 0 0;
-}
-
-/* Aurora wash behind the hero. Pure gradients (no blur filters) so it stays
-   cheap to composite; drift is reduced-motion guarded further down. */
-#main-content::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      42% 46% at 20% 26%,
-      rgba(177, 161, 255, 0.2),
-      transparent 70%
-    ),
-    radial-gradient(
-      34% 40% at 80% 14%,
-      rgba(255, 176, 116, 0.1),
-      transparent 70%
-    ),
-    radial-gradient(
-      48% 54% at 72% 82%,
-      rgba(122, 104, 255, 0.16),
-      transparent 70%
-    );
-}
-
-@keyframes aurora-drift {
-  0%,
-  100% {
-    transform: translate3d(-1.5%, -1%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(1.5%, 1.5%, 0) scale(1.05);
-  }
-}
-
-/* Section currently in view, set by GSAP via aria-current. */
-nav a[aria-current="true"] {
-  color: var(--fg);
 }
 
 /* Sections clear the sticky header when targeted via anchors. */
@@ -131,103 +120,229 @@ section[id] {
   scroll-margin-top: 72px;
 }
 
-.card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+.hero {
+  background: var(--sky);
+  color: var(--fg);
+}
+
+/* Boarding pass in the hero. */
+.boarding-pass {
+  position: relative;
+  background: var(--card);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 14px 30px var(--shadow-soft);
+  transform: rotate(var(--r, 2deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boarding-pass:hover {
+  transform: rotate(0.4deg) scale(1.015);
+}
+
+.boarding-pass .stub {
+  border-top: 2px dashed var(--line-strong);
+  position: relative;
+}
+
+/* Punched notches either side of the tear line. */
+.boarding-pass .stub::before,
+.boarding-pass .stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+.boarding-pass .stub::before {
+  left: -11px;
+}
+
+.boarding-pass .stub::after {
+  right: -11px;
+}
+
+.barcode {
+  height: 38px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--fg) 0 2px,
+    transparent 2px 4px,
+    var(--fg) 4px 5px,
+    transparent 5px 8px,
+    var(--fg) 8px 11px,
+    transparent 11px 12px,
+    var(--fg) 12px 13px,
+    transparent 13px 17px
+  );
+  opacity: 0.85;
+}
+
+.pass-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* Trip progress bar, same stripes as the family page. */
+.trip-bar {
+  height: 8px;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  overflow: hidden;
+}
+
+.trip-bar > i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 12px,
+    var(--peach) 12px 24px
+  );
+}
+
+/* Dashed flight path drifting behind the hero. */
+.flight-path {
+  color: var(--accent);
+}
+
+.flight-path .route {
+  stroke-dasharray: 6 9;
+  animation: route-march 3s linear infinite;
+}
+
+@keyframes route-march {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* Linked cards lift slightly on hover. */
+.card-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 40px -22px var(--shadow-soft);
+}
+
+.skill-tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.skill-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--c);
+}
+
+.skill-icon {
+  background: color-mix(in srgb, var(--c) 22%, var(--card));
+  color: var(--fg);
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease,
-    background 0.3s ease,
     box-shadow 0.4s ease;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(177, 161, 255, 0.35);
-  background: #13131f;
-  box-shadow: 0 24px 60px -28px rgba(177, 161, 255, 0.28);
+/* Thick colour rule on top of a card. */
+.swatch-top {
+  border-top: 6px solid var(--c, var(--accent));
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 3px;
+  background: var(--tint);
+  color: var(--fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 1.3rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.7rem;
-  border-radius: 980px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
 }
 
 .btn-primary:hover {
-  transform: scale(1.04);
-  background: var(--accent);
+  transform: scale(1.04) rotate(-1deg);
 }
 
 .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.7rem;
-  border-radius: 980px;
-  border: 1px solid var(--border-strong);
+  background: var(--card);
   color: var(--fg);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background 0.25s ease;
+  border: 1px solid var(--line-strong);
 }
 
 .btn-secondary:hover {
-  transform: scale(1.04);
+  transform: scale(1.04) rotate(1deg);
   border-color: var(--fg);
 }
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .font-body {
   font-family: var(--font-body);
 }
 
-.font-mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0;
-}
-
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--muted);
+  letter-spacing: 0.14em;
+  color: var(--soft);
 }
 
+/* Square swatch bullet, as on the family page lists. */
 .eyebrow::before {
   content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-warm));
-  box-shadow: 0 0 10px rgba(177, 161, 255, 0.7);
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--c, var(--accent));
 }
 
 /* Statement words start dimmed; GSAP scrubs them to full strength. */
@@ -239,14 +354,29 @@ section[id] {
   html {
     scroll-behavior: smooth;
   }
-
-  #main-content::before {
-    animation: aurora-drift 26s ease-in-out infinite;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .statement-word {
     opacity: 1;
   }
+
+  .flight-path .route {
+    animation: none;
+  }
+
+  .flight-path .plane {
+    display: none;
+  }
+}
+
+/* Lemon highlighter swipe under a phrase. */
+.highlight {
+  background: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--lemon) 75%, transparent) 58% 92%,
+      transparent 92%
+    )
+    no-repeat;
+  padding: 0 0.1em;
 }

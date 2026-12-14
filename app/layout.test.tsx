@@ -11,15 +11,15 @@ vi.mock('@vercel/speed-insights/next', () => ({
   SpeedInsights: () => '__SPEED_INSIGHTS_MARKER__',
 }));
 
-// next/font/local only works under the Next.js compiler; return stable
+// next/font/google only works under the Next.js compiler; return stable
 // class/variable names so the layout renders in jsdom.
-vi.mock('next/font/local', () => ({
-  __esModule: true,
-  default: ({ variable }: { variable: string }) => ({
+vi.mock('next/font/google', () => {
+  const font = ({ variable }: { variable: string }) => ({
     className: 'mock-font',
     variable,
-  }),
-}));
+  });
+  return { __esModule: true, Inter: font, Syne: font };
+});
 
 const originalVercel = process.env.VERCEL;
 

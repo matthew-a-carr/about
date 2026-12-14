@@ -47,10 +47,13 @@ pnpm dev
 The site will be available at http://localhost:3000.
 
 Homepage layout highlights:
-- Overview hero with profile snapshot
-- About and impact sections
-- Technical skills grid
-- Current role and contact call-to-action
+
+- Styled to match the family travel page (world-tour.matthewcarr.dev): paper
+  ground, sky hero with a lemon awning, Syne + Inter
+- Hero with a boarding pass and a trip-day counter (`app/lib/trip.ts`, page
+  revalidates hourly)
+- Projects as postcards, principles, technical skills as passport stamps
+- "Now" (out of office, link to the family page) and contact call-to-action
 
 ## 🧪 Testing
 
