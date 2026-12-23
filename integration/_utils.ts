@@ -1,12 +1,11 @@
 import { expect, type Page } from '@playwright/test';
 
 export const sections = [
-  { label: 'Hello', id: 'main-content' },
-  { label: 'Building', id: 'building' },
-  { label: 'About', id: 'about' },
-  { label: 'Toolbox', id: 'skills' },
-  { label: 'Now', id: 'current' },
-  { label: 'Say hi', id: 'contact' },
+  { id: 'intro', heading: 'Matthew Carr' },
+  { id: 'building', heading: "What I'm building" },
+  { id: 'about', heading: 'How I work' },
+  { id: 'skills', heading: 'Technical skills' },
+  { id: 'current', heading: 'Out of office' },
 ] as const;
 
 export const gotoHome = async (page: Page, path = '/') => {

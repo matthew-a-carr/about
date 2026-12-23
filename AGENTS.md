@@ -29,8 +29,6 @@ about/
 - **Unit tests**: Vitest
 - **Integration / e2e**: Playwright (axe accessibility gate in
   `integration/accessibility.spec.ts`)
-- **Animation**: GSAP, as progressive enhancement only (content must render
-  in server HTML — see "Animations" below)
 - **Styling**: Tailwind CSS v4
 
 ---
@@ -69,21 +67,18 @@ still need the bundled browsers — leave those to CI.
 
 ## Repo-specific rules
 
-### Animations are progressive enhancement
+### Keep it out of search results
 
-Page content must stay fully visible in server HTML. GSAP
-(`app/components/effects/GsapEffects.tsx`) hides elements only at animation
-start, driven by data attributes (`data-animate`, `data-hero`, `data-split`,
-`data-statement`, `data-lines`, `data-parallax`). If you add a new animated
-attribute, also add it to the axe override in
-`integration/accessibility.spec.ts`.
+The site asks not to be indexed: `robots` metadata in `app/layout.tsx` and an
+`X-Robots-Tag` header in `next.config.ts`. Don't add a `robots.txt` that
+disallows crawling (crawlers would never see the `noindex`) or a sitemap.
+Link only to the sites listed in `app/page.test.tsx`; no personal pages.
 
 ### Section contract
 
-Nav anchors, section ids, and headings are asserted in
-`integration/_utils.ts` (sections list), `app/page.test.tsx`, and
-`integration/page.spec.ts`. Keep all three in sync when adding/renaming
-sections.
+Section ids and headings are asserted in `integration/_utils.ts` (sections
+list, used by `integration/page.spec.ts`) and `app/page.test.tsx`. Keep them
+in sync when adding/renaming sections.
 
 ### Verify visually
 
@@ -145,11 +140,8 @@ to create/apply when they are.
 Use the names already used in this file and the codebase. Don't drift to
 synonyms. Key concepts:
 
-- **Section contract**: the nav anchors / section ids / headings triple
-  asserted in `integration/_utils.ts`, `app/page.test.tsx`, and
-  `integration/page.spec.ts`.
-- **Progressive enhancement**: animations driven by `data-*` attributes that
-  GSAP picks up client-side; content is fully visible in server HTML.
+- **Section contract**: the section ids / headings pairs asserted in
+  `integration/_utils.ts` and `app/page.test.tsx`.
 
 ### Architectural decisions
 
@@ -181,9 +173,8 @@ plugins provide enhanced workflows when available but are never required.
 
 ## Doc review — keeping docs true
 
-| You changed…                          | Check these docs                                                                   |
-| ------------------------------------- | ---------------------------------------------------------------------------------- |
-| Layout or sections                    | Section contract triple (`integration/_utils.ts`, `page.test.tsx`, `page.spec.ts`) |
-| A new animated `data-*` attribute     | axe override in `integration/accessibility.spec.ts`                                |
-| Verification commands or CI           | This `AGENTS.md` verification section                                              |
-| An ADR (add / rename / status change) | `docs/decisions/README.md` index (when it exists)                                  |
+| You changed…                          | Check these docs                                            |
+| ------------------------------------- | ----------------------------------------------------------- |
+| Layout or sections                    | Section contract (`integration/_utils.ts`, `page.test.tsx`) |
+| Verification commands or CI           | This `AGENTS.md` verification section                       |
+| An ADR (add / rename / status change) | `docs/decisions/README.md` index (when it exists)           |

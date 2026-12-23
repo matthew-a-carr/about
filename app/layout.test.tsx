@@ -54,6 +54,13 @@ describe('RootLayout', () => {
     expect(markup).not.toContain('__SPEED_INSIGHTS_MARKER__');
   });
 
+  it('asks search engines not to index the site', async () => {
+    vi.resetModules();
+    const { metadata } = await import('./layout');
+
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
   it('mounts Vercel analytics components when VERCEL=1', async () => {
     process.env.VERCEL = '1';
     const RootLayout = await loadLayout();

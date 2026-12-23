@@ -13,7 +13,6 @@ skill works here as it does in any other repo.
 - **Unit tests**: Vitest
 - **Integration / e2e**: Playwright (axe accessibility gate in
   `integration/accessibility.spec.ts`)
-- **Animation**: GSAP (progressive enhancement only)
 - **Styling**: Tailwind CSS v4
 
 ## Verification

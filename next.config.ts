@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       ? '/_vercel'
       : '/observability',
   },
+  // Keep every response, not just the HTML page, out of search results.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

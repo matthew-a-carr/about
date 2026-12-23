@@ -1,382 +1,71 @@
 @import "tailwindcss";
 
-@theme {
-  --color-background: var(--bg);
-  --color-foreground: var(--fg);
-}
-
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--line, currentColor);
-  }
-}
-
-/* Colours borrowed from the family trip page (world-tour.matthewcarr.dev):
-   cream ground, deep green ink, sky hero, lemon, peach and spa-blue accents.
-   Light and dark like the family page. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f7f4ea, #182019);
-  --card: light-dark(#fffefa, #202a22);
+  --bg: light-dark(#dff3f4, #17201b);
   --fg: light-dark(#1d2a21, #f1eee2);
-  --soft: light-dark(#4f5c52, #bcc4bb);
-  --line: light-dark(#e5dfcb, #334036);
-  --line-strong: light-dark(#cfc6a8, #4a594e);
-  --tint: light-dark(#f1ead2, #26322a);
+  --soft: light-dark(#46544a, #bcc4bb);
   --accent: light-dark(#2e6b39, #8cc79a);
-  --accent-ink: light-dark(#fffefa, #142017);
-  --sky: light-dark(#cdeef1, #1a2b2d);
-  --sky-line: light-dark(rgba(29, 42, 33, 0.16), rgba(255, 255, 255, 0.16));
-  --lemon: #f5c518;
-  --peach: #f0a582;
-  --spa: #b3e2e7;
-  --coral: #e9764f;
-  --ink-on-light: #1d2a21;
-  --shadow-soft: rgba(30, 25, 10, 0.22);
-  --header-h: 3.75rem;
   --font-display: var(--font-syne), "Arial Narrow", system-ui, sans-serif;
   --font-body:
     var(--font-inter), system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
     sans-serif;
 }
 
-html,
 body {
   background: var(--bg);
   color: var(--fg);
-}
-
-body {
   font-family: var(--font-body);
-  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--lemon);
-  color: var(--ink-on-light);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Solid header — content must never bleed through the sticky surface. */
-.header-solid {
-  background: var(--bg);
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: var(--header-h);
-  padding: 0 0.7rem;
-  color: var(--soft);
-  font-size: 0.9rem;
-  font-weight: 500;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-  color: var(--fg);
-}
-
-/* Section currently in view, set by GSAP via aria-current. */
-.nav-link[aria-current="true"] {
-  color: var(--fg);
-  border-bottom-color: var(--accent);
-}
-
-/* Reading progress, scrubbed by GSAP: the family page's striped trip bar. */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--accent) 0 12px,
-    var(--peach) 12px 24px
-  );
-  transform: scaleX(0);
-  transform-origin: 0 0;
-}
-
-/* Sections clear the sticky header when targeted via anchors. */
-section[id] {
-  scroll-margin-top: 72px;
-}
-
-.hero {
-  background: var(--sky);
-  color: var(--fg);
-}
-
-/* Boarding pass in the hero. */
-.boarding-pass {
-  position: relative;
-  background: var(--card);
-  border-radius: 0.5rem;
-  box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.08),
-    0 14px 30px var(--shadow-soft);
-  transform: rotate(var(--r, 2deg));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.boarding-pass:hover {
-  transform: rotate(0.4deg) scale(1.015);
-}
-
-.boarding-pass .stub {
-  border-top: 2px dashed var(--line-strong);
-  position: relative;
-}
-
-/* Punched notches either side of the tear line. */
-.boarding-pass .stub::before,
-.boarding-pass .stub::after {
-  content: "";
-  position: absolute;
-  top: -11px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--sky);
-}
-
-.boarding-pass .stub::before {
-  left: -11px;
-}
-
-.boarding-pass .stub::after {
-  right: -11px;
-}
-
-.barcode {
-  height: 38px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--fg) 0 2px,
-    transparent 2px 4px,
-    var(--fg) 4px 5px,
-    transparent 5px 8px,
-    var(--fg) 8px 11px,
-    transparent 11px 12px,
-    var(--fg) 12px 13px,
-    transparent 13px 17px
-  );
-  opacity: 0.85;
-}
-
-.pass-label {
-  display: block;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--soft);
-}
-
-/* Trip progress bar, same stripes as the family page. */
-.trip-bar {
-  height: 8px;
-  background: color-mix(in srgb, var(--fg) 12%, transparent);
-  overflow: hidden;
-}
-
-.trip-bar > i {
-  display: block;
-  height: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--accent) 0 12px,
-    var(--peach) 12px 24px
-  );
-}
-
-/* Dashed flight path drifting behind the hero. */
-.flight-path {
-  color: var(--accent);
-}
-
-.flight-path .route {
-  stroke-dasharray: 6 9;
-  animation: route-march 3s linear infinite;
-}
-
-@keyframes route-march {
-  to {
-    stroke-dashoffset: -30;
-  }
-}
-
-/* Linked cards lift slightly on hover. */
-.card-link:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: 0 18px 40px -22px var(--shadow-soft);
-}
-
-.skill-tile {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
-}
-
-.skill-tile:hover {
-  transform: translateY(-3px);
-  border-color: var(--c);
-}
-
-.skill-icon {
-  background: color-mix(in srgb, var(--c) 22%, var(--card));
-  color: var(--fg);
-}
-
-.card {
-  position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.4s ease;
-}
-
-/* Thick colour rule on top of a card. */
-.swatch-top {
-  border-top: 6px solid var(--c, var(--accent));
-}
-
-.chip {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 3px;
-  background: var(--tint);
-  color: var(--fg);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.btn-primary,
-.btn-secondary,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 46px;
-  padding: 0 1.3rem;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: 1px solid var(--accent);
-}
-
-.btn-primary:hover {
-  transform: scale(1.04) rotate(-1deg);
-}
-
-.btn-secondary {
-  background: var(--card);
-  color: var(--fg);
-  border: 1px solid var(--line-strong);
-}
-
-.btn-secondary:hover {
-  transform: scale(1.04) rotate(1deg);
-  border-color: var(--fg);
+  outline-offset: 4px;
 }
 
 .font-display {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
-.font-body {
-  font-family: var(--font-body);
+/* Heading beside its content on wide screens, stacked on phones. */
+.row {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 5rem;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.75rem;
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: 15rem minmax(0, 36rem);
+    gap: 3rem;
+  }
+}
+
+.row-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.link {
+  color: var(--accent);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--soft);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
-/* Square swatch bullet, as on the family page lists. */
-.eyebrow::before {
-  content: "";
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--c, var(--accent));
-}
-
-/* Statement words start dimmed; GSAP scrubs them to full strength. */
-.statement-word {
-  opacity: 0.18;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .statement-word {
-    opacity: 1;
-  }
-
-  .flight-path .route {
-    animation: none;
-  }
-
-  .flight-path .plane {
-    display: none;
-  }
-}
-
-/* Lemon highlighter swipe under a phrase. */
-.highlight {
-  background: linear-gradient(
-      transparent 58%,
-      color-mix(in srgb, var(--lemon) 75%, transparent) 58% 92%,
-      transparent 92%
-    )
-    no-repeat;
-  padding: 0 0.1em;
+.link:hover {
+  text-decoration-thickness: 3px;
 }
